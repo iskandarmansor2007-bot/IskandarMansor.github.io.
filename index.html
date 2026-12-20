@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!--
+  PORTFOLIO FOR GITHUB PAGES
+  Everything is in this one file: the content (HTML) and the styling (CSS).
+  To edit: change the text between the tags, e.g. <p>THIS TEXT</p>.
+  Search for "EDIT ME" to find the bits you need to personalise.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmad Iskandar | Security Analytics Portfolio</title>
+  <meta name="description" content="Portfolio of Ahmad Iskandar Bin Mansor, a Computer Network Security student aiming to become a Security Analytics Specialist.">
+
+  <!-- Fonts from Google Fonts. If they fail to load, the browser uses the fallback fonts in the CSS. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- 1. COLOURS AND SIZES ----------
+       Change a colour here and it updates everywhere on the page. */
+    :root {
+      --paper: #eef2f5;      /* page background */
+      --panel: #ffffff;      /* boxes */
+      --ink: #14212b;        /* main text */
+      --muted: #4f6270;      /* secondary text */
+      --line: #cdd8e0;       /* thin borders */
+      --signal: #0d6a78;     /* the one accent colour (teal) */
+      --flag: #b4561b;       /* used once: the "flagged" log line */
+      --max-width: 62rem;
+    }
+
+    /* ---------- 2. BASIC RESET ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    h1, h2, h3 {
+      font-family: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+    }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; }
+    h3 { font-size: 1.2rem; font-weight: 600; }
+    p { margin: 0 0 1rem; max-width: 68ch; }
+    a { color: var(--signal); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--signal);
+      outline-offset: 3px;
+    }
+
+    /* Keeps content centred and not too wide */
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 4rem 0; border-top: 1px solid var(--line); }
+
+    /* ---------- 3. NAVIGATION BAR ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .wrap {
+      display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem;
+      align-items: center; justify-content: space-between;
+      padding-top: 0.75rem; padding-bottom: 0.75rem;
+    }
+    .topbar strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.05rem; }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+    .topbar nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+    .topbar nav a:hover { color: var(--signal); text-decoration: underline; }
+
+    /* ---------- 4. INTRO (HERO) ---------- */
+    .hero { border-top: none; padding-top: 4.5rem; }
+    .hero .wrap {
+      display: grid; gap: 2.5rem;
+      grid-template-columns: 1.1fr 1fr; align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero .tagline { font-size: 1.2rem; color: var(--muted); }
+    .roles { padding: 0; margin: 1.25rem 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .roles li {
+      border: 1px solid var(--signal); color: var(--signal);
+      padding: 0.2rem 0.8rem; border-radius: 999px; font-size: 0.95rem;
+    }
+
+    /* The sample log: raw lines on the left, one gets flagged.
+       This is a visual hint at what a Security Analytics Specialist does. */
+    .log {
+      background: var(--ink); color: #c9d6df;
+      font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.82rem; line-height: 1.8;
+      border-radius: 6px; padding: 1rem 1.1rem; overflow-x: auto;
+    }
+    .log div { white-space: nowrap; padding: 0 0.5rem; margin: 0 -0.5rem; }
+    .log .flagged {
+      background: rgba(244, 162, 97, 0.18);
+      border-left: 3px solid #f4a261; color: #ffd9b8;
+      padding-left: 0.5rem; margin-left: -0.5rem;
+    }
+    .log-caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+
+    /* ---------- 5. EXPLORATION ---------- */
+    .role-card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-left: 4px solid var(--signal);
+      padding: 1.5rem; border-radius: 4px; margin-bottom: 2rem;
+    }
+    .role-card h3 { margin-bottom: 0.4rem; }
+    .benefits { columns: 2; column-gap: 2rem; padding-left: 1.1rem; margin: 0.5rem 0 0; }
+    .benefits li { margin-bottom: 0.4rem; break-inside: avoid; }
+
+    .skills-grid { display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+    .skill { margin-bottom: 1rem; }
+    .skill-head { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 0.3rem; }
+    .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+    /* The width of each bar is set with style="width: 85%" in the HTML below */
+    .bar span { display: block; height: 100%; background: var(--signal); }
+
+    /* ---------- 6. PLAN (timeline of three stages) ---------- */
+    .stages { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, 1fr); }
+    .stage { background: var(--panel); border: 1px solid var(--line); padding: 1.25rem; border-radius: 4px; }
+    .stage ul { padding-left: 1.1rem; margin: 0; }
+    .stage li { margin-bottom: 0.7rem; }
+    .done { color: var(--signal); font-weight: 600; }
+
+    /* ---------- 7. EVIDENCE ---------- */
+    .courses { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .courses li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .courses strong { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.1rem; }
+    .courses span { color: var(--muted); }
+
+    /* ---------- 8. REFLECTION ---------- */
+    .company { background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; border-radius: 4px; margin-bottom: 2rem; }
+    .two-col { display: grid; gap: 1.25rem; grid-template-columns: 1fr 1fr; }
+    .two-col ul { padding-left: 1.1rem; margin: 0; }
+
+    /* ---------- 9. FOOTER ---------- */
+    footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; }
+
+    /* ---------- 10. PHONES AND SMALL SCREENS ---------- */
+    @media (max-width: 52rem) {
+      .hero .wrap, .skills-grid, .stages, .two-col { grid-template-columns: 1fr; }
+      .benefits { columns: 1; }
+      section { padding: 3rem 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION BAR =====
+       Each link jumps to the section with the matching id (e.g. href="#plan" goes to id="plan"). -->
+  <header class="topbar">
+    <div class="wrap">
+      <strong>Ahmad Iskandar</strong>
+      <nav aria-label="Main">
+        <a href="#intro">Intro</a>
+        <a href="#exploration">Exploration</a>
+        <a href="#plan">Plan</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. INTRO ===== -->
+    <section id="intro" class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Ahmad Iskandar Bin Mansor</h1>
+          <p class="tagline">Computer Network Security student</p>
+          <ul class="roles" aria-label="Roles I am interested in">
+            <li>Cybersecurity Analyst</li>
+            <li>AI Security Analyst</li>
+            <li>Cloud Security Engineer</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="log" role="img" aria-label="Sample log lines with one suspicious sign-in highlighted">
+            <div>09:14:02 auth  ok     user=aisha   src=10.0.4.21</div>
+            <div>09:14:09 auth  ok     user=daniel  src=10.0.4.37</div>
+            <div class="flagged">09:14:11 auth  FAIL   user=admin   src=203.0.113.9  (x48)</div>
+            <div>09:14:15 dns   query  host=update.example.com</div>
+            <div>09:14:21 auth  ok     user=mei     src=10.0.4.12</div>
+          </div>
+          <p class="log-caption">Sample data. Finding the one line that matters is the job I am aiming for.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. EXPLORATION ===== -->
+    <section id="exploration">
+      <div class="wrap">
+        <h2>Exploration</h2>
+
+        <div class="role-card">
+          <h3>Target role: Security Analytics Specialist</h3>
+          <p>
+            This role turns raw security logs, alerts, and telemetry into early threat detections,
+            clearer risk priorities, and better defensive rules. Compared with a generalist security
+            analyst, it leans more heavily into data pipelines, correlation logic, and spotting subtle
+            anomalies across systems.
+          </p>
+        </div>
+
+        <h3>Why it matters in modern cybersecurity</h3>
+        <p>
+          Traditional rule-based tools often drown teams in false positives. Analytics-driven workflows
+          correlate signals across SIEM, EDR/XDR, cloud, and identity telemetry to surface real attacks
+          earlier. This approach helps with:
+        </p>
+        <ul class="benefits">
+          <li>Cutting through alert fatigue</li>
+          <li>Catching stealthy and insider threats</li>
+          <li>Operationalizing AI and automation</li>
+          <li>Connecting security to business risk</li>
+        </ul>
+
+        <h3 style="margin-top:2.5rem;">Skills</h3>
+        <div class="skills-grid">
+
+          <!-- TECHNICAL SKILLS. To change a level, edit the number in BOTH places for that skill. -->
+          <div>
+            <div class="skill">
+              <div class="skill-head"><span>Cybersecurity Fundamentals</span><span>85%</span></div>
+              <div class="bar"><span style="width: 85%"></span></div>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Java Programming</span><span>80%</span></div>
+              <div class="bar"><span style="width: 80%"></span></div>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Database Fundamentals</span><span>70%</span></div>
+              <div class="bar"><span style="width: 70%"></span></div>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Git &amp; GitHub</span><span>60%</span></div>
+              <div class="bar"><span style="width: 60%"></span></div>
+            </div>
+          </div>
+
+          <!-- PEOPLE SKILLS -->
+          <div>
+            <div class="skill">
+              <div class="skill-head"><span>Time Management</span><span>90%</span></div>
+              <div class="bar"><span style="width: 90%"></span></div>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Teamwork &amp; Communication</span><span>85%</span></div>
+              <div class="bar"><span style="width: 85%"></span></div>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Communication</span><span>85%</span></div>
+              <div class="bar"><span style="width: 85%"></span></div>
+            </div>
+            <div class="skill">
+              <div class="skill-head"><span>Problem Solving</span><span>80%</span></div>
+              <div class="bar"><span style="width: 80%"></span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. PLAN ===== -->
+    <section id="plan">
+      <div class="wrap">
+        <h2>Plan</h2>
+        <div class="stages">
+
+          <div class="stage">
+            <h3>Short term</h3>
+            <ul>
+              <li>Complete my degree and take more subjects.</li>
+              <li><span class="done">Completed:</span> Cisco Introduction to Cybersecurity.</li>
+              <li><strong>Learn query languages.</strong> Practise SQL and basic Python or PowerShell for log parsing, plus SIEM search languages like Splunk Processing Language (SPL) or Kusto Query Language (KQL).</li>
+              <li><strong>Earn an entry-level certification.</strong> Study for and pass CompTIA Security+ or ISC2 Certified in Cybersecurity (CC).</li>
+            </ul>
+          </div>
+
+          <div class="stage">
+            <h3>Mid term</h3>
+            <ul>
+              <li><strong>Master SIEM and EDR tools.</strong> Gain deep skill in enterprise tools such as Microsoft Sentinel, Splunk, CrowdStrike, or SentinelOne. Focus on correlating alerts across endpoints, firewalls, and cloud environments.</li>
+              <li><strong>Learn threat frameworks.</strong> Study MITRE ATT&amp;CK to map attacker tactics, techniques, and procedures (TTPs) to specific log sources.</li>
+            </ul>
+          </div>
+
+          <div class="stage">
+            <h3>Long term</h3>
+            <ul>
+              <li><strong>Expand into cloud and data engineering.</strong></li>
+              <li><strong>Integrate SOAR and automation.</strong> Build automated playbooks using Security Orchestration, Automation, and Response (SOAR) platforms or Python APIs.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. EVIDENCE ===== -->
+    <section id="evidence">
+      <div class="wrap">
+        <h2>Evidence</h2>
+        <h3>Courses taken</h3>
+        <ul class="courses">
+          <li>
+            <strong>Problem Solving and Computer Programming</strong>
+            <span>Programming logic and analytical thinking skills.</span>
+          </li>
+          <li>
+            <strong>System Analysis and Design</strong>
+            <span>Analysing requirements and designing systems.</span>
+          </li>
+          <li>
+            <strong>Software Project Management</strong>
+          </li>
+          <li>
+            <strong>Special Topics in Network Security</strong>
+            <span>Cybersecurity principles, threats, vulnerabilities, and protection methods.</span>
+          </li>
+          <li>
+            <strong>Final Year Project I</strong>
+            <span>Applied technical knowledge and problem solving through project development.</span>
+          </li>
+        </ul>
+
+        <!-- EDIT ME: add links to real proof here, for example your Cisco certificate or project repo.
+             Remove the two slashes-and-dashes around the block below to turn it on.
+
+        <h3 style="margin-top:2.5rem;">Proof</h3>
+        <ul>
+          <li><a href="LINK-TO-YOUR-CERTIFICATE">Cisco Introduction to Cybersecurity certificate</a></li>
+          <li><a href="https://github.com/YOUR-USERNAME/YOUR-PROJECT">Final Year Project repository</a></li>
+        </ul>
+        -->
+      </div>
+    </section>
+
+    <!-- ===== 5. REFLECTION ===== -->
+    <section id="reflection">
+      <div class="wrap">
+        <h2>Reflection</h2>
+
+        <div class="company">
+          <h3>NTT DATA Services Malaysia</h3>
+          <p>
+            NTT DATA Services Malaysia focuses on SAP-centric ERP, cloud transformation,
+            master data management, and AI-ready business systems.
+          </p>
+          <h3 style="margin-top:1.25rem;">Why NTT DATA Services Malaysia should choose me</h3>
+          <p>
+            I am still at the beginning of my journey, but I am a dedicated learner committed to
+            continuously improving my technical skills and industry knowledge. I deeply admire
+            NTT DATA Services Malaysia as a company that leads in cloud technologies and AI.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>My strengths</h3>
+            <ul>
+              <li>Adaptability and willingness to learn</li>
+              <li>Strong interest in technology and cybersecurity</li>
+            </ul>
+          </div>
+          <div>
+            <h3>My weaknesses</h3>
+            <ul>
+              <li>Limited real-world industry experience</li>
+              <li>Still developing advanced cybersecurity skills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER / CONTACT =====
+       EDIT ME: replace YOUR-USERNAME with your real GitHub and LinkedIn names. -->
+  <footer>
+    <div class="wrap">
+      <span>Ahmad Iskandar Bin Mansor</span>
+      <span>
+        <a href="https://github.com/YOUR-USERNAME">GitHub</a> &nbsp;|&nbsp;
+        <a href="https://www.linkedin.com/in/YOUR-USERNAME">LinkedIn</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
